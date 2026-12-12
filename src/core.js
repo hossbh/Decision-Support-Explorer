@@ -765,7 +765,7 @@ class View3D {
     const cv = document.createElement('canvas'), cx = cv.getContext('2d'); cx.font = font;
     const w = Math.ceil(cx.measureText(text).width) + 20, h = fs + 22; cv.width = w; cv.height = h;
     cx.font = font; cx.textBaseline = 'middle'; cx.textAlign = 'center';
-    cx.lineWidth = 12; cx.strokeStyle = isDark() ? 'rgba(8,26,51,.82)' : 'rgba(255,255,255,.85)'; cx.strokeText(text, w / 2, h / 2);
+    cx.lineWidth = 12; cx.strokeStyle = isDark() ? 'rgba(29,36,48,.85)' : 'rgba(255,255,255,.85)'; cx.strokeText(text, w / 2, h / 2);
     cx.fillStyle = css3(color); cx.fillText(text, w / 2, h / 2);
     const tex = new THREE.CanvasTexture(cv); tex.minFilter = THREE.LinearFilter;
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));

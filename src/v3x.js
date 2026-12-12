@@ -20,7 +20,7 @@ View3D.prototype.card = function (g, lines, p, o = {}) {
   let y = 4 + pad * 0.6; cx.textBaseline = 'middle'; cx.textAlign = o.align === 'left' ? 'left' : 'center';
   L.forEach((s, i) => {
     cx.font = fonts[i]; const yy = y + hs[i] / 2, xx = o.align === 'left' ? 4 + pad + (o.stripe ? 6 : 0) : 4 + W / 2;
-    if (o.box === false) { cx.lineWidth = 10; cx.strokeStyle = dark ? 'rgba(8,26,51,.85)' : 'rgba(255,255,255,.88)'; cx.strokeText(s, xx, yy); }
+    if (o.box === false) { cx.lineWidth = 10; cx.strokeStyle = dark ? 'rgba(29,36,48,.85)' : 'rgba(255,255,255,.88)'; cx.strokeText(s, xx, yy); }
     cx.fillStyle = i === 0 ? css3(o.color ?? (dark ? '#eaf2ff' : '#18211b')) : css3(o.color2 ?? (dark ? '#b9cbe8' : '#445047')); cx.fillText(s, xx, yy); y += hs[i];
   });
   const tex = new THREE.CanvasTexture(cv); tex.minFilter = THREE.LinearFilter; tex.anisotropy = 2;

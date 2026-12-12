@@ -14,24 +14,24 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #0b1f3c; --sheet: #0f284b; --field: #0a2242; --card: #0d2546;
-    --grid: rgba(140, 186, 255, .055); --grid-major: rgba(140, 186, 255, .11); --grid-line: rgba(160, 200, 255, .12);
-    --rule: #23436d; --rule-2: #3a5f92;
-    --ink: #eaf2ff; --ink-2: #b9cbe8; --ink-3: #8aa1c6;
+    --paper: #1d2430; --sheet: #252d3a; --field: #212935; --card: #2b3442;
+    --grid: rgba(255, 255, 255, .05); --grid-major: rgba(255, 255, 255, .09); --grid-line: rgba(255, 255, 255, .1);
+    --rule: #364152; --rule-2: #4d5a6e;
+    --ink: #eef2f7; --ink-2: #c4ccd8; --ink-3: #9aa5b5;
     --blue: #8fc4ff; --red: #ff9b85; --hl: #ffcf5c; --ok: #7edb9c; --warn: #ffcf5c; --bad: #ff9b85; --info: #8fc4ff;
     --pos-fill: rgba(143, 196, 255, .18); --hl-soft: rgba(255, 207, 92, .2);
-    --v3bg: #0d2647; --v3bg2: #081a33; --box3d: #6f8db5; --floor1: #3a5f92; --floor2: #1d3a62;
+    --v3bg: #263040; --v3bg2: #1a212c; --box3d: #8c98aa; --floor1: #4d5a6e; --floor2: #2c3646;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #0b1f3c; --sheet: #0f284b; --field: #0a2242; --card: #0d2546;
-  --grid: rgba(140, 186, 255, .055); --grid-major: rgba(140, 186, 255, .11); --grid-line: rgba(160, 200, 255, .12);
-  --rule: #23436d; --rule-2: #3a5f92;
-  --ink: #eaf2ff; --ink-2: #b9cbe8; --ink-3: #8aa1c6;
+  --paper: #1d2430; --sheet: #252d3a; --field: #212935; --card: #2b3442;
+  --grid: rgba(255, 255, 255, .05); --grid-major: rgba(255, 255, 255, .09); --grid-line: rgba(255, 255, 255, .1);
+  --rule: #364152; --rule-2: #4d5a6e;
+  --ink: #eef2f7; --ink-2: #c4ccd8; --ink-3: #9aa5b5;
   --blue: #8fc4ff; --red: #ff9b85; --hl: #ffcf5c; --ok: #7edb9c; --warn: #ffcf5c; --bad: #ff9b85; --info: #8fc4ff;
   --pos-fill: rgba(143, 196, 255, .18); --hl-soft: rgba(255, 207, 92, .2);
-  --v3bg: #0d2647; --v3bg2: #081a33; --box3d: #6f8db5; --floor1: #3a5f92; --floor2: #1d3a62;
+  --v3bg: #263040; --v3bg2: #1a212c; --box3d: #8c98aa; --floor1: #4d5a6e; --floor2: #2c3646;
   color-scheme: dark;
 }
 
