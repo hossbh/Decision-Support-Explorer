@@ -1143,8 +1143,8 @@ function lineChart(o) {
     for (let e = y0; e <= y1; e += step) s += `<line x1="${pl}" x2="${pl + iw}" y1="${Y(10 ** e)}" y2="${Y(10 ** e)}" ${cls('gl', pal && pal.grid)}/><text x="${pl - 6}" y="${Y(10 ** e) + 4}" text-anchor="end" class="mt tick" ${pal ? `fill="${pal.ink3}" font-size="11"` : ''}>10<tspan dy="-5" font-size="8">${e}</tspan></text>`;
   } else { const yt = niceTicks(y0, y1, 5), yd = tdig(y0, y1, yt); for (const v of yt) s += `<line x1="${pl}" x2="${pl + iw}" y1="${Y(v)}" y2="${Y(v)}" ${cls('gl', pal && pal.grid)}/><text x="${pl - 6}" y="${Y(v) + 4}" text-anchor="end" class="mt tick" ${pal ? `fill="${pal.ink3}" font-size="11"` : ''}>${fmtN(v, yd)}</text>`; }
   s += `<line x1="${pl}" x2="${pl}" y1="${pt}" y2="${pt + ih}" ${cls('axis', pal && pal.ink3)}/><line x1="${pl}" x2="${pl + iw}" y1="${pt + ih}" y2="${pt + ih}" ${cls('axis', pal && pal.ink3)}/>`;
-  if (o.xlab) s += `<text x="${pl + iw}" y="${H - 4}" text-anchor="end" class="mt lab" ${pal ? `fill="${pal.ink3}" font-size="10.5" font-family="Arial"` : ''}>${esc(o.xlab)} →</text>`;
-  if (o.ylab) s += `<text x="${pl - 50}" y="${pt - 10}" text-anchor="start" class="mt lab" ${pal ? `fill="${pal.ink3}" font-size="10.5" font-family="Arial"` : ''}>↑ ${esc(o.ylab)}</text>`;
+  if (o.xlab) s += `<text x="${pl + iw}" y="${H - 4}" text-anchor="end" class="mt lab" ${pal ? `fill="${pal.ink3}" font-size="10.5" font-family="Archivo, Arial"` : ''}>${esc(o.xlab)} →</text>`;
+  if (o.ylab) s += `<text x="${pl - 50}" y="${pt - 10}" text-anchor="start" class="mt lab" ${pal ? `fill="${pal.ink3}" font-size="10.5" font-family="Archivo, Arial"` : ''}>↑ ${esc(o.ylab)}</text>`;
   if (o.band) for (const b of o.band) {
     const up = b.data.filter((d) => Number.isFinite(d[2]) && (!o.ylog || d[2] > 0)).map((d) => `${X(d[0]).toFixed(1)},${Y(d[2]).toFixed(1)}`);
     const dn = b.data.filter((d) => Number.isFinite(d[1]) && (!o.ylog || d[1] > 0)).map((d) => `${X(d[0]).toFixed(1)},${Y(d[1]).toFixed(1)}`).reverse();
@@ -1637,7 +1637,7 @@ class View3D {
       const L = [], nw = o.wire, nwv = o.wireV || nw, st = o.wireRes || 48;
       for (let a = 0; a <= nw; a++) { const u = u0 + ((u1 - u0) * a) / nw; for (let b = 0; b < st; b++) { const p = fn(u, v0 + ((v1 - v0) * b) / st), q = fn(u, v0 + ((v1 - v0) * (b + 1)) / st); if (p && q) L.push(...p, ...q); } }
       for (let a = 0; a <= nwv; a++) { const v = v0 + ((v1 - v0) * a) / nwv; for (let b = 0; b < st; b++) { const p = fn(u0 + ((u1 - u0) * b) / st, v), q = fn(u0 + ((u1 - u0) * (b + 1)) / st, v); if (p && q) L.push(...p, ...q); } }
-      this.segs(g, L, o.wireColor ?? (isDark() ? 0xeaf2ff : 0x18211b), o.wireOpacity ?? 0.22);
+      this.segs(g, L, o.wireColor ?? (isDark() ? 0xeef2f7 : 0x18211b), o.wireOpacity ?? 0.22);
     }
     return m;
   }
@@ -1688,7 +1688,7 @@ class View3D {
     const s = (o.size || 1) * 0.0023; sp.scale.set(w * s, h * s, 1); sp.position.set(p[0], p[1], p[2]); sp.renderOrder = 20; g.add(sp); return sp;
   }
   axes(g, L = 1.4, lab = ['x', 'y', 'z'], col) {
-    const c = col ?? (isDark() ? 0x8aa1c6 : 0x66726a);
+    const c = col ?? (isDark() ? 0x9aa5b5 : 0x66726a);
     [[L, 0, 0], [0, L, 0], [0, 0, L]].forEach((e, i) => { this.arrow(g, [0, 0, 0], e, c, 0.008); if (lab[i]) this.label(g, lab[i], [e[0] * 1.09, e[1] * 1.09, e[2] * 1.09], css3(c), { size: 0.85 }); });
   }
   /* a small axis marker in the bottom-right corner; labs = [[short, long], …] or null to hide */
@@ -1736,14 +1736,14 @@ View3D.prototype.card = function (g, lines, p, o = {}) {
   let w = 0; L.forEach((s, i) => { cx.font = fonts[i]; w = Math.max(w, cx.measureText(s).width); });
   const hs = L.map((_, i) => (i === 0 ? lh : lh * 0.74)), H = hs.reduce((a, b) => a + b, 0) + pad * 1.2, W = Math.ceil(w + pad * 2);
   cv.width = W + 8; cv.height = Math.ceil(H) + 8;
-  const bg = o.bg ?? (dark ? 'rgba(13,37,70,.9)' : 'rgba(255,255,255,.92)'), bd = o.border ?? css3(o.color ?? (dark ? '#8aa1c6' : '#66726a'));
+  const bg = o.bg ?? (dark ? 'rgba(43,52,66,.93)' : 'rgba(255,255,255,.92)'), bd = o.border ?? css3(o.color ?? (dark ? '#9aa5b5' : '#66726a'));
   if (o.box !== false) { roundRect(cx, 4, 4, W, H, o.radius ?? 10); cx.fillStyle = bg; cx.fill(); cx.lineWidth = o.lw ?? 3; cx.strokeStyle = bd; cx.stroke(); }
   if (o.stripe) { cx.save(); roundRect(cx, 4, 4, W, H, o.radius ?? 10); cx.clip(); cx.fillStyle = css3(o.stripe); cx.fillRect(4, 4, 9, H); cx.restore(); }
   let y = 4 + pad * 0.6; cx.textBaseline = 'middle'; cx.textAlign = o.align === 'left' ? 'left' : 'center';
   L.forEach((s, i) => {
     cx.font = fonts[i]; const yy = y + hs[i] / 2, xx = o.align === 'left' ? 4 + pad + (o.stripe ? 6 : 0) : 4 + W / 2;
     if (o.box === false) { cx.lineWidth = 10; cx.strokeStyle = dark ? 'rgba(29,36,48,.85)' : 'rgba(255,255,255,.88)'; cx.strokeText(s, xx, yy); }
-    cx.fillStyle = i === 0 ? css3(o.color ?? (dark ? '#eaf2ff' : '#18211b')) : css3(o.color2 ?? (dark ? '#b9cbe8' : '#445047')); cx.fillText(s, xx, yy); y += hs[i];
+    cx.fillStyle = i === 0 ? css3(o.color ?? (dark ? '#eef2f7' : '#18211b')) : css3(o.color2 ?? (dark ? '#c4ccd8' : '#445047')); cx.fillText(s, xx, yy); y += hs[i];
   });
   const tex = new THREE.CanvasTexture(cv); tex.minFilter = THREE.LinearFilter; tex.anisotropy = 2;
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: !!o.depth, depthWrite: false, transparent: true, opacity: o.opacity ?? 1 }));
@@ -1814,7 +1814,7 @@ View3D.prototype.flatText = function (g, text, p, o = {}) {
   const lines = String(text).split('\n'); let w = 0; for (const s of lines) w = Math.max(w, cx.measureText(s).width);
   cv.width = Math.ceil(w + 24); cv.height = Math.ceil(fs * 1.25 * lines.length + 16); cx.font = font; cx.textAlign = 'center'; cx.textBaseline = 'middle';
   if (o.bg) { cx.fillStyle = o.bg; roundRect(cx, 1, 1, cv.width - 2, cv.height - 2, 10); cx.fill(); }
-  cx.fillStyle = css3(o.color ?? (isDark() ? '#eaf2ff' : '#18211b'));
+  cx.fillStyle = css3(o.color ?? (isDark() ? '#eef2f7' : '#18211b'));
   lines.forEach((s, i) => cx.fillText(s, cv.width / 2, 8 + fs * 1.25 * (i + 0.5)));
   const tex = new THREE.CanvasTexture(cv); tex.minFilter = THREE.LinearFilter; tex.anisotropy = 4;
   const W = o.w || (cv.width / fs) * (o.h || 0.2), H = (W * cv.height) / cv.width;
@@ -2635,9 +2635,9 @@ const AC = (i) => CATX[((i % CATX.length) + CATX.length) % CATX.length];
 const KPAL = ['#4e79a7', '#f28e2b', '#59a14f', '#e15759', '#76b7b2', '#edc948', '#b07aa1', '#ff9da7', '#9c755f', '#6b8e23', '#17becf', '#bcbd22'];
 const KC = (j) => KPAL[((j % KPAL.length) + KPAL.length) % KPAL.length];
 const hexN = (c) => parseInt(css3(c).slice(1), 16);
-const inkHex = () => (isDark() ? 0xeaf2ff : 0x18211b), ink2Hex = () => (isDark() ? 0xb9cbe8 : 0x445047), ink3Hex = () => (isDark() ? 0x8aa1c6 : 0x66726a);
-const ink2 = () => (isDark() ? '#b9cbe8' : '#445047'), ink3 = () => (isDark() ? '#8aa1c6' : '#66726a'), inkC = () => (isDark() ? '#eaf2ff' : '#18211b');
-const baseHex = () => (isDark() ? 0x123661 : 0xe6ece0);
+const inkHex = () => (isDark() ? 0xeef2f7 : 0x18211b), ink2Hex = () => (isDark() ? 0xc4ccd8 : 0x445047), ink3Hex = () => (isDark() ? 0x9aa5b5 : 0x66726a);
+const ink2 = () => (isDark() ? '#c4ccd8' : '#445047'), ink3 = () => (isDark() ? '#9aa5b5' : '#66726a'), inkC = () => (isDark() ? '#eef2f7' : '#18211b');
+const baseHex = () => (isDark() ? 0x2c3646 : 0xe6ece0);
 const f2 = (v) => fmtN(v, 2), f3 = (v) => fmtN(v, 3), f4 = (v) => fmtN(v, 4);
 const pct = (v, d = 1) => (Number.isFinite(v) ? (100 * v).toFixed(d) + '%' : '–');
 const ldot = (c) => `<i class="lg-dot" style="background:${c}"></i>`;
@@ -3555,7 +3555,7 @@ scene({
     for (let i = 0; i < m; i++) {
       const z = gone.has(i) ? -0.45 : 0;
       ord.forEach((j, k) => {
-        const on = seen.has(j), ok = pass(i, j), col = !on ? (isDark() ? 0x3a5f92 : 0xc9d4c3) : ok ? 0x2f9e57 : 0xd24a3c;
+        const on = seen.has(j), ok = pass(i, j), col = !on ? (isDark() ? 0x4d5a6e : 0xc9d4c3) : ok ? 0x2f9e57 : 0xd24a3c;
         V.box(g, [x0 + i * sx, y0 + k * sy, z + 0.09], [0.78, 0.78, 0.18], col, { opacity: gone.has(i) ? 0.35 : 0.95, pick: `c:${i}:${j}` });
       });
       const win = st.k >= r.steps.length && (p.how === 'disj' ? r.left.includes(i) : r.left.includes(i));
@@ -6625,7 +6625,7 @@ function treeInfo() {
 /* =====================================================================
    Fig. 6: the report of the analysis on screen (HTML, Markdown, JSON, CSV)
    ===================================================================== */
-const REPORT_CSS = `body{font:15px/1.55 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:#18211b;max-width:900px;margin:32px auto;padding:0 24px;background:#fff}
+const REPORT_CSS = `@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap");body{font:15px/1.55 "Archivo","Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:#18211b;max-width:900px;margin:32px auto;padding:0 24px;background:#fff}
 h1{font-size:26px;margin:0 0 2px;letter-spacing:.01em}h2{font-size:17px;margin:28px 0 8px;padding-bottom:4px;border-bottom:1.5px solid #18211b;text-transform:uppercase;letter-spacing:.06em}h3,h4{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#445047;margin:14px 0 4px}
 .meta{color:#66726a;font-size:13px;margin-bottom:18px}.kick{color:#1b4f9c;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 table{border-collapse:collapse;width:auto;max-width:100%;font-size:13px;margin:6px 0 10px}th,td{border-bottom:1px solid #d5ddd0;padding:4px 8px;text-align:left;vertical-align:top}th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#66726a}

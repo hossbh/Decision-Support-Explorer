@@ -1,7 +1,7 @@
 /* =====================================================================
    Fig. 6: the report of the analysis on screen (HTML, Markdown, JSON, CSV)
    ===================================================================== */
-const REPORT_CSS = `body{font:15px/1.55 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:#18211b;max-width:900px;margin:32px auto;padding:0 24px;background:#fff}
+const REPORT_CSS = `@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap");body{font:15px/1.55 "Archivo","Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:#18211b;max-width:900px;margin:32px auto;padding:0 24px;background:#fff}
 h1{font-size:26px;margin:0 0 2px;letter-spacing:.01em}h2{font-size:17px;margin:28px 0 8px;padding-bottom:4px;border-bottom:1.5px solid #18211b;text-transform:uppercase;letter-spacing:.06em}h3,h4{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#445047;margin:14px 0 4px}
 .meta{color:#66726a;font-size:13px;margin-bottom:18px}.kick{color:#1b4f9c;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 table{border-collapse:collapse;width:auto;max-width:100%;font-size:13px;margin:6px 0 10px}th,td{border-bottom:1px solid #d5ddd0;padding:4px 8px;text-align:left;vertical-align:top}th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#66726a}
