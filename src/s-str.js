@@ -216,7 +216,7 @@ scene({
     for (let i = 0; i < m; i++) {
       const z = gone.has(i) ? -0.45 : 0;
       ord.forEach((j, k) => {
-        const on = seen.has(j), ok = pass(i, j), col = !on ? (isDark() ? 0x3a5f92 : 0xc9d4c3) : ok ? 0x2f9e57 : 0xd24a3c;
+        const on = seen.has(j), ok = pass(i, j), col = !on ? (isDark() ? 0x4d5a6e : 0xc9d4c3) : ok ? 0x2f9e57 : 0xd24a3c;
         V.box(g, [x0 + i * sx, y0 + k * sy, z + 0.09], [0.78, 0.78, 0.18], col, { opacity: gone.has(i) ? 0.35 : 0.95, pick: `c:${i}:${j}` });
       });
       const win = st.k >= r.steps.length && (p.how === 'disj' ? r.left.includes(i) : r.left.includes(i));

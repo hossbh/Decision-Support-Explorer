@@ -14,14 +14,14 @@ View3D.prototype.card = function (g, lines, p, o = {}) {
   let w = 0; L.forEach((s, i) => { cx.font = fonts[i]; w = Math.max(w, cx.measureText(s).width); });
   const hs = L.map((_, i) => (i === 0 ? lh : lh * 0.74)), H = hs.reduce((a, b) => a + b, 0) + pad * 1.2, W = Math.ceil(w + pad * 2);
   cv.width = W + 8; cv.height = Math.ceil(H) + 8;
-  const bg = o.bg ?? (dark ? 'rgba(13,37,70,.9)' : 'rgba(255,255,255,.92)'), bd = o.border ?? css3(o.color ?? (dark ? '#8aa1c6' : '#66726a'));
+  const bg = o.bg ?? (dark ? 'rgba(43,52,66,.93)' : 'rgba(255,255,255,.92)'), bd = o.border ?? css3(o.color ?? (dark ? '#9aa5b5' : '#66726a'));
   if (o.box !== false) { roundRect(cx, 4, 4, W, H, o.radius ?? 10); cx.fillStyle = bg; cx.fill(); cx.lineWidth = o.lw ?? 3; cx.strokeStyle = bd; cx.stroke(); }
   if (o.stripe) { cx.save(); roundRect(cx, 4, 4, W, H, o.radius ?? 10); cx.clip(); cx.fillStyle = css3(o.stripe); cx.fillRect(4, 4, 9, H); cx.restore(); }
   let y = 4 + pad * 0.6; cx.textBaseline = 'middle'; cx.textAlign = o.align === 'left' ? 'left' : 'center';
   L.forEach((s, i) => {
     cx.font = fonts[i]; const yy = y + hs[i] / 2, xx = o.align === 'left' ? 4 + pad + (o.stripe ? 6 : 0) : 4 + W / 2;
     if (o.box === false) { cx.lineWidth = 10; cx.strokeStyle = dark ? 'rgba(29,36,48,.85)' : 'rgba(255,255,255,.88)'; cx.strokeText(s, xx, yy); }
-    cx.fillStyle = i === 0 ? css3(o.color ?? (dark ? '#eaf2ff' : '#18211b')) : css3(o.color2 ?? (dark ? '#b9cbe8' : '#445047')); cx.fillText(s, xx, yy); y += hs[i];
+    cx.fillStyle = i === 0 ? css3(o.color ?? (dark ? '#eef2f7' : '#18211b')) : css3(o.color2 ?? (dark ? '#c4ccd8' : '#445047')); cx.fillText(s, xx, yy); y += hs[i];
   });
   const tex = new THREE.CanvasTexture(cv); tex.minFilter = THREE.LinearFilter; tex.anisotropy = 2;
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: !!o.depth, depthWrite: false, transparent: true, opacity: o.opacity ?? 1 }));
@@ -92,7 +92,7 @@ View3D.prototype.flatText = function (g, text, p, o = {}) {
   const lines = String(text).split('\n'); let w = 0; for (const s of lines) w = Math.max(w, cx.measureText(s).width);
   cv.width = Math.ceil(w + 24); cv.height = Math.ceil(fs * 1.25 * lines.length + 16); cx.font = font; cx.textAlign = 'center'; cx.textBaseline = 'middle';
   if (o.bg) { cx.fillStyle = o.bg; roundRect(cx, 1, 1, cv.width - 2, cv.height - 2, 10); cx.fill(); }
-  cx.fillStyle = css3(o.color ?? (isDark() ? '#eaf2ff' : '#18211b'));
+  cx.fillStyle = css3(o.color ?? (isDark() ? '#eef2f7' : '#18211b'));
   lines.forEach((s, i) => cx.fillText(s, cv.width / 2, 8 + fs * 1.25 * (i + 0.5)));
   const tex = new THREE.CanvasTexture(cv); tex.minFilter = THREE.LinearFilter; tex.anisotropy = 4;
   const W = o.w || (cv.width / fs) * (o.h || 0.2), H = (W * cv.height) / cv.width;
