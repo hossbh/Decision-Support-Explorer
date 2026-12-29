@@ -145,8 +145,8 @@ const XPL_CASES = {
   ],
   'anp-car': [
     'Criteria rate the cars, and the cars in turn influence the weights of the criteria.',
-    'If all available cars are good at safety, safety gets more weight. Raising to powers follows this influence through longer and longer chains until nothing changes.',
-    'That can be the opposite of what you want. A criterion on which all options are equally good does not help you choose.',
+    'If the leading cars stand out in safety, safety gets more weight. Raising to powers follows this influence through longer and longer chains until nothing changes.',
+    'That can be the opposite of what you want: the options then help to set the standard by which they are judged.',
   ],
   'anp-strong': [
     'Feedback so strong that the options practically set the standards themselves.',
@@ -170,7 +170,7 @@ const XPL_CASES = {
   ],
   'mavt-energy': [
     'A value function that rewards only very low emissions.',
-    'Convex means that the last steps count most. In this view gas is hardly better than coal, since neither is anywhere near zero.',
+    'Convex means that the last steps count most. Gas removes 41% of the emissions between worst and best but gets only 20% of the value.',
     'A climate model would argue differently: every tonne avoided does the same good, so the line would be straight. The shape carries the policy.',
   ],
   'maut-car': [
@@ -190,7 +190,7 @@ const XPL_CASES = {
   ],
   'ut-invest': [
     'Four investments and an investor whose caution you can adjust.',
-    'γ = 0 looks only at the average and takes the most volatile option. With growing γ bad years count more, and safer investments overtake.',
+    'γ = 0 looks only at the average and takes gold, although its result ranges from −2% to 28%. With growing γ bad years count more, and bonds overtake.',
     'Realistic values for γ are about 1 to 5. The probabilities are assumed to be known here, which is the weakest point for shares.',
   ],
   'ut-cpt': [
@@ -275,7 +275,7 @@ const XPL_CASES = {
   ],
   'vik-v': [
     'The same decision with emphasis on the total.',
-    'At v = 0.9 a single bad point hardly counts, at v near 0 it decides everything. So different sites come out on top.',
+    'At v = 0.9 a single bad point hardly counts, at v near 0 it decides everything. Here High Plateau leads either way, but the site that comes closest to it changes.',
     'v expresses an attitude: does the majority of the criteria rule, or should no one be badly off? Fix it before you look at the result.',
   ],
   'more-edas': [
@@ -360,7 +360,7 @@ const XPL_CASES = {
   ],
   'tor-supplier': [
     'Which numbers in the supplier table deserve a second look?',
-    'Wide bars belong to inputs with a large weight and a small lead. Only those reaching the red wall can change the choice by themselves.',
+    'Wide bars belong to inputs that act through a large weight. Only those reaching the red wall can change the choice by themselves.',
     'Effort in data collection should go to the top of the diagram. The bottom bars can be off without any consequence.',
   ],
   'tor-flat': [
@@ -446,7 +446,7 @@ const XPL_CASES = {
   'port-rnd': [
     'Ten research projects and money for 40% of the total cost.',
     'Going down the list by value per dollar, a gap may remain into which nothing fits. The optimum fills it by exchanging projects.',
-    'The gain over the simple list is often small. The list has the advantage that a small increase in the budget only adds projects and does not replace any.',
+    'The gain over the simple list can be small or large: here it is 9.6% at this budget and nothing at 42%. The list is easier to explain, but more money can also change which projects fill its gaps.',
   ],
   'port-npv': [
     'The same choice when only money counts.',

@@ -175,6 +175,8 @@ input[type="range"]::-moz-range-thumb { width: 8px; height: 14px; background: va
 .xpl-h { display: block; }
 .xpl-m { font-family: var(--f-math); font-size: 1.07em; color: var(--ink); overflow-wrap: anywhere; }
 .xpl-m sub, .xpl-m sup { font-size: .74em; line-height: 0; }
+.xpl-s { margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--ink-3); max-width: 110ch; overflow-wrap: anywhere; }
+.xpl-s a { color: var(--blue); }
 .xpl-t { margin-top: 8px; }
 .grp-b .xpl-t { font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
 .xpl-t summary { cursor: pointer; color: var(--blue); font-weight: 600; width: fit-content; }
@@ -2387,8 +2389,8 @@ const XPL_CASES = {
   ],
   'anp-car': [
     'Criteria rate the cars, and the cars in turn influence the weights of the criteria.',
-    'If all available cars are good at safety, safety gets more weight. Raising to powers follows this influence through longer and longer chains until nothing changes.',
-    'That can be the opposite of what you want. A criterion on which all options are equally good does not help you choose.',
+    'If the leading cars stand out in safety, safety gets more weight. Raising to powers follows this influence through longer and longer chains until nothing changes.',
+    'That can be the opposite of what you want: the options then help to set the standard by which they are judged.',
   ],
   'anp-strong': [
     'Feedback so strong that the options practically set the standards themselves.',
@@ -2412,7 +2414,7 @@ const XPL_CASES = {
   ],
   'mavt-energy': [
     'A value function that rewards only very low emissions.',
-    'Convex means that the last steps count most. In this view gas is hardly better than coal, since neither is anywhere near zero.',
+    'Convex means that the last steps count most. Gas removes 41% of the emissions between worst and best but gets only 20% of the value.',
     'A climate model would argue differently: every tonne avoided does the same good, so the line would be straight. The shape carries the policy.',
   ],
   'maut-car': [
@@ -2432,7 +2434,7 @@ const XPL_CASES = {
   ],
   'ut-invest': [
     'Four investments and an investor whose caution you can adjust.',
-    'γ = 0 looks only at the average and takes the most volatile option. With growing γ bad years count more, and safer investments overtake.',
+    'γ = 0 looks only at the average and takes gold, although its result ranges from −2% to 28%. With growing γ bad years count more, and bonds overtake.',
     'Realistic values for γ are about 1 to 5. The probabilities are assumed to be known here, which is the weakest point for shares.',
   ],
   'ut-cpt': [
@@ -2517,7 +2519,7 @@ const XPL_CASES = {
   ],
   'vik-v': [
     'The same decision with emphasis on the total.',
-    'At v = 0.9 a single bad point hardly counts, at v near 0 it decides everything. So different sites come out on top.',
+    'At v = 0.9 a single bad point hardly counts, at v near 0 it decides everything. Here High Plateau leads either way, but the site that comes closest to it changes.',
     'v expresses an attitude: does the majority of the criteria rule, or should no one be badly off? Fix it before you look at the result.',
   ],
   'more-edas': [
@@ -2602,7 +2604,7 @@ const XPL_CASES = {
   ],
   'tor-supplier': [
     'Which numbers in the supplier table deserve a second look?',
-    'Wide bars belong to inputs with a large weight and a small lead. Only those reaching the red wall can change the choice by themselves.',
+    'Wide bars belong to inputs that act through a large weight. Only those reaching the red wall can change the choice by themselves.',
     'Effort in data collection should go to the top of the diagram. The bottom bars can be off without any consequence.',
   ],
   'tor-flat': [
@@ -2688,7 +2690,7 @@ const XPL_CASES = {
   'port-rnd': [
     'Ten research projects and money for 40% of the total cost.',
     'Going down the list by value per dollar, a gap may remain into which nothing fits. The optimum fills it by exchanging projects.',
-    'The gain over the simple list is often small. The list has the advantage that a small increase in the budget only adds projects and does not replace any.',
+    'The gain over the simple list can be small or large: here it is 9.6% at this budget and nothing at 42%. The list is easier to explain, but more money can also change which projects fill its gaps.',
   ],
   'port-npv': [
     'The same choice when only money counts.',
@@ -2843,6 +2845,201 @@ const XPL_TOPICS = {
   ],
 };
 
+/* ===== refs.js ===== */
+/* Sources: pages that were opened and read for a claim of each case, and values that were recomputed. */
+const REF_SRC = {
+  "mcda": ["Wikipedia: Multiple-criteria decision analysis", "https://en.wikipedia.org/wiki/Multiple-criteria_decision_analysis"],
+  "pareto": ["Wikipedia: Pareto efficiency", "https://en.wikipedia.org/wiki/Pareto_efficiency"],
+  "lex": ["Wikipedia: Lexicographic preferences", "https://en.wikipedia.org/wiki/Lexicographic_preferences"],
+  "eba": ["Marketing dictionary: elimination by aspects", "https://www.monash.edu/business/marketing/marketing-dictionary/e/elimination-by-aspects-model"],
+  "eba2": ["Lecture notes on heuristic choice models", "https://jbusemey.pages.iu.edu/P648/HeuristicChoiceModels.pdf"],
+  "roc": ["Barron and Barrett 1996 (abstract)", "https://ideas.repec.org/a/inm/ormnsc/v42y1996i11p1515-1523.html"],
+  "objw": ["pymcdm documentation: objective weights", "https://pymcdm.readthedocs.io/en/master/modules/objective_weights.html"],
+  "bwm": ["A 2023 paper on the best–worst method (arXiv)", "https://arxiv.org/pdf/2304.12626"],
+  "ahp": ["Wikipedia: Analytic hierarchy process", "https://en.wikipedia.org/wiki/Analytic_hierarchy_process"],
+  "rr": ["Wikipedia: Rank reversals in decision-making", "https://en.wikipedia.org/wiki/Rank_reversals_in_decision-making"],
+  "anp": ["Wikipedia: Analytic network process", "https://en.wikipedia.org/wiki/Analytic_network_process"],
+  "fahp": ["A study of fuzzy AHP", "https://ira.lib.polyu.edu.hk/bitstream/10397/104202/1/Chung_Fuzzy_Analytic_Hierarchy.pdf"],
+  "mau": ["Wikipedia: Multi-attribute utility", "https://en.wikipedia.org/wiki/Multi-attribute_utility"],
+  "risk": ["Wikipedia: Risk aversion", "https://en.wikipedia.org/wiki/Risk_aversion"],
+  "pros": ["Wikipedia: Prospect theory", "https://en.wikipedia.org/wiki/Prospect_theory"],
+  "frame": ["Wikipedia: Framing effect (psychology)", "https://en.wikipedia.org/wiki/Framing_effect_(psychology)"],
+  "prom": ["Wikipedia: Preference ranking organization method for enrichment evaluation", "https://en.wikipedia.org/wiki/Preference_ranking_organization_method_for_enrichment_evaluation"],
+  "elec": ["Wikipedia: ÉLECTRE", "https://en.wikipedia.org/wiki/%C3%89LECTRE"],
+  "wsm": ["Wikipedia: Weighted sum model", "https://en.wikipedia.org/wiki/Weighted_sum_model"],
+  "wpm": ["Wikipedia: Weighted product model", "https://en.wikipedia.org/wiki/Weighted_product_model"],
+  "top": ["Wikipedia: TOPSIS", "https://en.wikipedia.org/wiki/TOPSIS"],
+  "vik": ["Wikipedia: VIKOR method", "https://en.wikipedia.org/wiki/VIKOR_method"],
+  "gra": ["Wikipedia: Grey relational analysis", "https://en.wikipedia.org/wiki/Grey_relational_analysis"],
+  "tau": ["Wikipedia: Kendall rank correlation coefficient", "https://en.wikipedia.org/wiki/Kendall_rank_correlation_coefficient"],
+  "wald": ["Wikipedia: Wald's maximin model", "https://en.wikipedia.org/wiki/Wald's_maximin_model"],
+  "regret": ["Wikipedia: Regret (decision theory)", "https://en.wikipedia.org/wiki/Regret_(decision_theory)"],
+  "news": ["Wikipedia: Newsvendor model", "https://en.wikipedia.org/wiki/Newsvendor_model"],
+  "tree": ["Wikipedia: Decision tree", "https://en.wikipedia.org/wiki/Decision_tree"],
+  "evpi": ["Wikipedia: Expected value of perfect information", "https://en.wikipedia.org/wiki/Expected_value_of_perfect_information"],
+  "evsi": ["Wikipedia: Expected value of sample information", "https://en.wikipedia.org/wiki/Expected_value_of_sample_information"],
+  "fmea": ["Wikipedia: Failure mode and effects analysis", "https://en.wikipedia.org/wiki/Failure_mode_and_effects_analysis"],
+  "sens": ["Wikipedia: Sensitivity analysis", "https://en.wikipedia.org/wiki/Sensitivity_analysis"],
+  "tor": ["Wikipedia: Tornado diagram", "https://en.wikipedia.org/wiki/Tornado_diagram"],
+  "smaa": ["A 2026 paper that describes SMAA (arXiv)", "https://arxiv.org/pdf/2606.17756"],
+  "cond": ["Wikipedia: Condorcet method", "https://en.wikipedia.org/wiki/Condorcet_method"],
+  "para": ["Wikipedia: Condorcet paradox", "https://en.wikipedia.org/wiki/Condorcet_paradox"],
+  "borda": ["Wikipedia: Borda count", "https://en.wikipedia.org/wiki/Borda_count"],
+  "pd": ["Wikipedia: Prisoner's dilemma", "https://en.wikipedia.org/wiki/Prisoner's_dilemma"],
+  "dom": ["Wikipedia: Strategic dominance", "https://en.wikipedia.org/wiki/Strategic_dominance"],
+  "penny": ["Wikipedia: Matching pennies", "https://en.wikipedia.org/wiki/Matching_pennies"],
+  "bos": ["Wikipedia: Battle of the sexes (game theory)", "https://en.wikipedia.org/wiki/Battle_of_the_sexes_(game_theory)"],
+  "dem": ["A 2016 paper that uses DEMATEL (arXiv)", "https://arxiv.org/pdf/1607.08116"],
+  "dea": ["Wikipedia: Data envelopment analysis", "https://en.wikipedia.org/wiki/Data_envelopment_analysis"],
+  "knap": ["Wikipedia: Knapsack problem", "https://en.wikipedia.org/wiki/Knapsack_problem"],
+};
+const CASE_REFS = {
+  "dom-car": [["mcda", "dominated and nondominated alternatives"]],
+  "dom-supplier": [["pareto", "no improvement on one point without a loss on another"]],
+  "scr-lex": [["lex", "lower-ranked goods count only in a tie"]],
+  "scr-eba": [["eba", "Tversky, 1972, elimination step by step"], ["eba2", "the aspect is drawn with a probability in proportion to its weight"]],
+  "rk-car": [["roc", "the centroid weights were the most accurate of three formulas"]],
+  "ow-energy": [["objw", "weights from 1 minus the entropy"]],
+  "ow-critic": [["objw", "weights from standard deviation and correlation"]],
+  "bwm-car": [["bwm", "2n − 3 comparisons with the best and the worst"]],
+  "bwm-incons": [["bwm", "the consistency condition"]],
+  "ahp-car": [["ahp", "pairwise judgments up to 9 and the eigenvector"]],
+  "ahp-rr": [["rr", "Belton and Gear, 1983: a copy can change the first place"], ["ahp", "the ideal mode"]],
+  "anp-car": [["anp", "dependence, feedback and the limit of the supermatrix"]],
+  "fahp-car": [["fahp", "judgments as triangular numbers"]],
+  "fahp-wide": [["fahp", "Saaty’s objection to fuzzy numbers"]],
+  "maut-car": [["mau", "utility independence, additive and multiplicative forms"]],
+  "ut-wildcat": [["risk", "certainty equivalent and risk aversion"]],
+  "ut-invest": [["risk", "constant relative risk aversion with logarithmic utility at 1"]],
+  "ut-cpt": [["pros", "a loss weighs about twice as much, the reference point"], ["frame", "the same figures framed differently change the choice"]],
+  "pr-car": [["prom", "positive, negative and net flows"]],
+  "pr-energy": [["prom", "the Gaussian preference function"]],
+  "el1-car": [["elec", "an outranking method by Roy"]],
+  "el3-veto": [["elec", "veto thresholds"]],
+  "wsm-car": [["wsm", "weights times values, and the need for a common unit"]],
+  "wsm-zero": [["wpm", "a product of powers, which needs no normalisation"]],
+  "top-car": [["top", "Hwang and Yoon, 1981, distances to the ideal and the anti-ideal"]],
+  "vik-car": [["vik", "S, R and the two conditions for a compromise set"]],
+  "vik-v": [["vik", "v weighs the total against the worst single point"]],
+  "more-gra": [["gra", "Deng, 1982"]],
+  "cmp-tau": [["tau", "concordant pairs"]],
+  "ign-invest": [["wald", "the best worst case, and the objection that it is too pessimistic"]],
+  "ign-news": [["news", "too many and too few copies are balanced"], ["regret", "the smallest worst regret"]],
+  "tree-wildcat": [["tree", "decision nodes, chance nodes and expected values"]],
+  "tree-averse": [["risk", "a sure amount in place of a gamble"]],
+  "voi-wildcat": [["evpi", "the upper limit for the price of information"]],
+  "voi-acc": [["evsi", "the expected gain from a test before its result is known"]],
+  "fmea-joint": [["fmea", "severity, occurrence and detection multiplied, and why ranks should not be multiplied"]],
+  "fmea-web": [["fmea", "the 2019 handbook replaced the product by an action priority"]],
+  "sen-car": [["sens", "changing one input at a time misses interactions"]],
+  "tor-supplier": [["tor", "bars sorted by size, one input at a time"]],
+  "smaa-car": [["smaa", "random weights and the share of each rank"]],
+  "smaa-free": [["smaa", "works with missing information on weights"]],
+  "vote-capital": [["cond", "Memphis, Nashville and Knoxville win under different rules"]],
+  "vote-five": [["borda", "Borda need not elect the winner of all duels"]],
+  "vote-cycle": [["para", "the cycle, and 8.8% for three candidates and random votes"]],
+  "game-pd": [["pd", "defection dominates, and repetition can support cooperation"]],
+  "game-dom": [["dom", "the order matters only for weak dominance"]],
+  "game-ads": [["penny", "no equilibrium without mixing in a zero-sum game"]],
+  "game-bos": [["bos", "two pure equilibria and a mixed one that is worse for both"]],
+  "dem-barriers": [["dem", "the total influence matrix and the map of row and column sums"]],
+  "dea-bank": [["dea", "each unit gets the weights that suit it best"]],
+  "dea-bcc": [["dea", "more inputs and outputs make more units efficient"]],
+  "port-rnd": [["knap", "ranking by value per cost, and that it can miss the optimum"]],
+};
+const CASE_CALC = {
+  "val-car": "5 cars, none dominated",
+  "val-energy": "820/11 = 74.5, and 11/820 = 0.013",
+  "val-vec": "cost varies by a factor of 40",
+  "dom-car": "no dominated car among 10 pairs",
+  "dom-supplier": "1 of 6 suppliers is dominated",
+  "dom-bank": "1 of 10 branches is dominated",
+  "scr-flat": "2 of 5 flats pass three limits",
+  "scr-lex": "one criterion is enough: the Hatchback is left",
+  "scr-eba": "two steps leave one supplier",
+  "rk-car": "0.41, 0.24, 0.16, 0.10, 0.06, 0.03",
+  "rk-flat": "last weight 6.8%, against 2.8% with ROC",
+  "sw-car": "weights from the scores 100, 80, 30 and the others, largest 29%",
+  "sw-range": "(400 − 160)/(880 − 160) = 1/3",
+  "ow-energy": "CO₂ gets 34.7% of the weight",
+  "ow-critic": "unit price gets 47.5% of the weight",
+  "bwm-car": "9 comparisons, consistency ratio 0.15",
+  "bwm-incons": "3 · 2 = 6, not 8; consistency ratio 0.21",
+  "ahp-car": "15 comparisons, consistency ratio 0.013",
+  "ahp-site": "High Plateau leads by 2.2 points",
+  "ahp-rr": "in an example with three options a copy reverses two others in distributive mode, but not in ideal mode",
+  "cons-car": "consistency ratio 0.31, and 0.07 after two revisions",
+  "cons-alts": "consistency ratio 0.18, and 0.04 after one revision",
+  "anp-car": "price falls from 27.8 to 24.7%, boot space gains 2.7 points",
+  "anp-strong": "wind speed falls from 28.3 to 19.0%",
+  "fahp-car": "possibility 91% that safety weighs at least as much as price",
+  "fahp-wide": "the possibility rises to 96%",
+  "mavt-car": "half the range gives 78% of the value for ρ = 2.5",
+  "mavt-energy": "gas gets 20% of the value for ρ = −2, against 41% on a straight line",
+  "maut-car": "k = 3.38; the Sedan wins in both forms",
+  "maut-subst": "k = −0.75; the winner changes",
+  "ut-wildcat": "mean 20 against 15; the choice changes at γ ≈ 0.3",
+  "ut-invest": "means 3.35 for shares and 6.5 for gold; bonds lead above γ ≈ 2.2",
+  "ut-cpt": "the national launch has the higher mean, the regional one the higher prospect value",
+  "pr-car": "91% of the information in the first plane",
+  "pr-energy": "4 to 5 pairs stay incomparable",
+  "pr-flows": "net flows add up to 0",
+  "el1-car": "5 arrows, kernel of 3 cars",
+  "el1-strict": "no arrow at all",
+  "el1-cycle": "4 cars in a cycle at 50%",
+  "el3-supplier": "4 pairs stay incomparable",
+  "el3-veto": "8 pairs are cut by the veto",
+  "tri-supplier": "2 suppliers in the best category, 1 in the worst",
+  "tri-lambda": "2 branches are placed differently by the two rules",
+  "wsm-car": "sum and product give the same order",
+  "wsm-zero": "τ = 0.07 between sum and product",
+  "top-car": "the Estate is nearest to the ideal, the Electric compact farthest from the anti-ideal",
+  "top-energy": "onshore wind is first by both distances",
+  "vik-car": "the Sedan meets both conditions",
+  "vik-v": "High Plateau is first for v = 0, 0.1, 0.3, 0.5 and 0.9",
+  "more-edas": "6 of 7 methods agree on the winner",
+  "more-gra": "2 of 7 methods agree on the winner",
+  "cmp-car": "3 different winners among 16 methods",
+  "cmp-tau": "one swapped pair of six changes τ by 0.13",
+  "ign-invest": "bonds have the best worst case, 4%",
+  "ign-hurwicz": "the choice changes at α ≈ 0.24",
+  "ign-news": "regret chooses 30 copies out of 10 to 40",
+  "tree-wildcat": "28.65 with the test, against 20 without",
+  "tree-court": "405 for mediation against 400 for the offer",
+  "tree-averse": "deduction 6.19 against 6.25 from the rule of thumb",
+  "voi-wildcat": "38.65 before cost, gain 18.65, limit 42.5",
+  "voi-acc": "the test is worth 0.20 and costs 0.5",
+  "fmea-joint": "120 different products out of 1 000",
+  "fmea-web": "severity 10 stays after the measures",
+  "sen-car": "price from 25.0 to 17.3% changes the winner",
+  "sen-energy": "gas leads when CO₂ weighs less than 12%",
+  "tor-supplier": "6 of 18 inputs can change the choice at ±20%",
+  "tor-flat": "15 of 18 inputs can change the choice at ±30%",
+  "smaa-car": "the Sedan is first in 49% of the samples; standard error 0.8 points",
+  "smaa-free": "every site is first in some samples",
+  "vote-capital": "Knoxville wins the runoff, Nashville wins all duels",
+  "vote-five": "5 different winners among 8 rules",
+  "vote-cycle": "no winner of all duels in 9, 25 and 36% of random elections with 3, 5 and 7 candidates",
+  "grp-family": "nobody puts the Sedan first at the start",
+  "grp-board": "with the geometric mean of the weights the winner changes from Castell to Everfield",
+  "game-pd": "one equilibrium, both defect",
+  "game-dom": "two actions are deleted",
+  "game-ads": "value of the game 1/3",
+  "game-bos": "1.2 for each in the mixed equilibrium, less than 2 in the worse pure one",
+  "dem-barriers": "unclear regulation gives most, resistance to change receives most",
+  "dem-delays": "poor planning gives most",
+  "dea-bank": "3 of 10 branches are efficient; the last could do with 73% of its inputs",
+  "dea-bcc": "7 of 10 are efficient when size is allowed for",
+  "port-rnd": "the list is 9.6% below the optimum at 40%, and equal to it at 42%",
+  "port-npv": "the list equals the optimum at four of six budgets",
+};
+const xplRefs = (id) => {
+  const r = (CASE_REFS[id] || []).map(([k, w]) => `<a href="${xplEsc(REF_SRC[k][1])}" target="_blank" rel="noopener noreferrer">${xplEsc(REF_SRC[k][0])} ↗</a> (${xplEsc(w)})`);
+  const c = CASE_CALC[id];
+  if (!r.length && !c) return '';
+  return `<div class="xpl-s">${r.length ? `<b>Sources:</b> ${r.join('; ')}.` : ''}${c ? ` <b>Recomputed:</b> ${xplEsc(c)}.` : ''}</div>`;
+};
+
 /* ===== ctl.js ===== */
 const SCENES = [], SCN = {}, CASES = [];
 function scene(o) { o.params = o.params || []; SCENES.push(o); SCN[o.id] = o; return o; }
@@ -2880,7 +3077,7 @@ function loadScene(sid, opts = {}) {
   buildSetup();
   setupStage(true);
   updStatement();
-  $('caseNote').innerHTML = CUR.note ? CUR.note + xplCase(CUR.xid) + xplFold(sc.id, `Background: ${sc.name}`, sc.blurb) : `<b>${esc(sc.name)}.</b> ${sc.blurb}` + xplTopicCols(sc.id);
+  $('caseNote').innerHTML = CUR.note ? CUR.note + xplCase(CUR.xid) + xplRefs(CUR.xid) + xplFold(sc.id, `Background: ${sc.name}`, sc.blurb) : `<b>${esc(sc.name)}.</b> ${sc.blurb}` + xplTopicCols(sc.id);
   CUR.note = null;
   updPlay(); dirty(true); updFig3(); markTree(); updStory(); edRender(); saveHash();
 }
