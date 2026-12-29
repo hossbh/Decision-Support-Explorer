@@ -33,7 +33,7 @@ It is the companion to the [Logic Explorer](https://github.com/hossbh/Logic-Expl
 | **Group · games** | voting rules, group decisions and consensus, game theory | plurality, two-round runoff, instant runoff (round by round), Borda, Condorcet, Copeland, Schulze and Kemeny–Young on the same ballots, with the majority graph; a panel’s weights combined by arithmetic or geometric mean, AIJ, AIP and Borda, with Kendall’s W and rounds of consensus; pure and mixed Nash equilibria, iterated dominance, zero-sum games solved by linear programming, and best responses |
 | **Systems · efficiency** | DEMATEL, data envelopment analysis, portfolio selection | the total-influence matrix built up power by power, and the cause-and-effect map of prominence and relation; CCR and BCC efficiency by linear programming, with peers, targets and scale efficiency; the best set of projects within a budget against funding by value for money, and the efficient frontier of budgets |
 
-The case library has 84 ready-made cases (cars, suppliers, wind farms, energy mixes, bank branches, R&D portfolios, oil wildcatters, newsvendors, voters, committees and games); 37 of them are guided experiments in the Learn section.
+The case library has 84 ready-made cases (cars, suppliers, wind farms, energy mixes, bank branches, R&D portfolios, oil wildcatters, newsvendors, voters, committees and games); 37 of them are guided experiments in the Learn section. Each case is explained in three short parts (what it is, why it happens, what to keep in mind), and each topic gives its mathematics and its assumptions.
 
 ## What you can do
 
@@ -53,7 +53,7 @@ Keyboard: <kbd>Space</kbd> play or pause · <kbd>→</kbd> one step · <kbd>R</k
 
 The Explorer is a single HTML file. Download `index.html` and open it in any modern browser with an internet connection (three.js and the fonts load from CDNs).
 
-The page is built from the parts in `src/`: run `node src/build.mjs` (Node 18 or later) to rebuild `index.html` after editing them.
+The page is built from the parts in `src/`: run `node src/build.mjs` (Node 18 or later) to rebuild `index.html` after editing them. The explanations are in `src/explain.js`.
 
 ## How it works
 
